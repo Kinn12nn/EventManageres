@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EventUserApp.EventDetailPage"
+             Title="Event Details"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="12">
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.1" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label x:Name="LblEventName"
+                               Grid.Column="0"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1565C0" />
+                        <Button x:Name="BtnDetailFavourite"
+                                Grid.Column="1"
+                                FontSize="22"
+                                BackgroundColor="Transparent"
+                                Clicked="OnDetailFavouriteClicked" />
+                    </Grid>
+
+                    <Label x:Name="LblDate" FontSize="15" TextColor="#424242" />
+                    <Label x:Name="LblLocation" FontSize="15" TextColor="#424242" />
+                    <Label x:Name="LblOrganizer" FontSize="15" TextColor="#424242" />
+                    <Label x:Name="LblContact" FontSize="14" TextColor="#616161" />
+                    <Label x:Name="LblDescription" FontSize="14" TextColor="#212121" Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Event Sessions"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#0D47A1"
+                   Margin="0,6,0,0" />
+
+            <CollectionView x:Name="SessionsCollectionView">
+                <CollectionView.EmptyView>
+                    <Label Text="No sessions scheduled for this event."
+                           TextColor="#757575"
+                           HorizontalOptions="Center" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,8" Padding="12" StrokeShape="RoundRectangle 10" StrokeThickness="0" BackgroundColor="White">
+                            <VerticalStackLayout Spacing="4">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding sessionName}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#212121" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding sessionType}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#00897B" />
+                                </Grid>
+                                <Label Text="{Binding sessionTime, StringFormat='⏰ Time: {0}'}" FontSize="13" TextColor="#424242" />
+                                <Label Text="{Binding speaker, StringFormat='🎤 Speaker: {0}'}" FontSize="13" TextColor="#616161" />
+                                <Label Text="{Binding room, StringFormat='🚪 Room: {0}'}" FontSize="13" TextColor="#616161" />
+                                <Label Text="{Binding description}" FontSize="13" TextColor="#757575" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EventUserApp.MainPage"
+             Title="Discover Events"
+             BackgroundColor="#F4F6F9">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="14" RowSpacing="10">
+
+        <SearchBar x:Name="EventSearchBar"
+                   Grid.Row="0"
+                   Placeholder="Search by event name or date (DD/MM/YYYY)..."
+                   BackgroundColor="White"
+                   TextChanged="OnSearchTextChanged" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, Auto" ColumnSpacing="8">
+            <Button x:Name="BtnAllEvents"
+                    Grid.Column="0"
+                    Text="All Events"
+                    BackgroundColor="#1565C0"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnFilterAllClicked" />
+
+            <Button x:Name="BtnFavourites"
+                    Grid.Column="1"
+                    Text="❤️ Favourites"
+                    BackgroundColor="#E0E0E0"
+                    TextColor="#212121"
+                    FontAttributes="Bold"
+                    Clicked="OnFilterFavouritesClicked" />
+
+            <Button Grid.Column="2"
+                    Text="🔄"
+                    BackgroundColor="#00897B"
+                    TextColor="White"
+                    Clicked="OnRefreshClicked" />
+        </Grid>
+
+        <RefreshView x:Name="EventsRefreshView"
+                     Grid.Row="2"
+                     Refreshing="OnPullToRefresh">
+            <CollectionView x:Name="EventsCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnEventSelected">
+                <CollectionView.EmptyView>
+                    <Label Text="No matching events found."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           TextColor="#757575"
+                           FontSize="16" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,10"
+                                Padding="14"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0"
+                                BackgroundColor="White">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.1" />
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding eventName}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#1565C0" />
+
+                                <Button Grid.Row="0" Grid.Column="1"
+                                        Text="{Binding FavouriteIcon}"
+                                        FontSize="20"
+                                        BackgroundColor="Transparent"
+                                        Padding="0"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnToggleFavouriteClicked" />
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       Text="{Binding eventDate, StringFormat='📅 Date: {0}'}"
+                                       FontSize="14"
+                                       TextColor="#424242" />
+
+                                <Label Grid.Row="2" Grid.ColumnSpan="2"
+                                       Text="{Binding location, StringFormat='📍 Location: {0}'}"
+                                       FontSize="14"
+                                       TextColor="#424242" />
+
+                                <Label Grid.Row="3" Grid.Column="0"
+                                       Text="{Binding organizer, StringFormat='🏢 By: {0}'}"
+                                       FontSize="13"
+                                       TextColor="#757575" />
+
+                                <Label Grid.Row="3" Grid.Column="1"
+                                       Text="{Binding SessionCount, StringFormat='{0} Sessions'}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#00897B"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

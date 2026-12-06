@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvSessionFormHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Add New Session"
+            android:textColor="@color/primary_dark"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="3dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <!-- 1. Session ID (Auto-generated, Read-only) -->
+                <EditText
+                    android:id="@+id/etSessionId"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:enabled="false"
+                    android:textColor="@color/text_sub"
+                    android:textStyle="bold" />
+
+                <!-- 2. Session Name (Required) -->
+                <EditText
+                    android:id="@+id/etSessionName"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:hint="Session Name *"
+                    android:inputType="textCapWords" />
+
+                <!-- 3. Time (Required) -->
+                <EditText
+                    android:id="@+id/etSessionTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:hint="Time (e.g., 09:00 AM) *"
+                    android:inputType="time" />
+
+                <!-- 4. Speaker (Optional) -->
+                <EditText
+                    android:id="@+id/etSpeaker"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:hint="Speaker (Optional)"
+                    android:inputType="textPersonName" />
+
+                <!-- 5. Room (Optional) -->
+                <EditText
+                    android:id="@+id/etRoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:hint="Room (Optional)"
+                    android:inputType="textCapCharacters" />
+
+                <!-- 6. Type (Spinner 6 categories) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Session Type *"
+                    android:textColor="@color/text_main"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spSessionType"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:entries="@array/session_types" />
+
+                <!-- 7. Description (Optional) -->
+                <EditText
+                    android:id="@+id/etSessionDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="top"
+                    android:hint="Session Description (Optional)"
+                    android:inputType="textMultiLine"
+                    android:minLines="2" />
+
+                <Button
+                    android:id="@+id/btnSaveSession"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="16dp"
+                    android:backgroundTint="@color/primary"
+                    android:text="Save Session"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>
